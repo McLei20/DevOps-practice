@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t url-checker .
+      - name: Test - all sites up
+        run: docker run --rm -v "$(pwd)/tests/urls_ok.json":/app/urls.json url-checker
+      - name: Test - all sites down
+        run: |
+          ! docker run --rm -v "$(pwd)/tests/urls_bad.json":/app/urls.json url-checker    
+
