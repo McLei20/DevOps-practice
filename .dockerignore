@@ -1,0 +1,7 @@
+venv/
+.git/
+.env
+__pychache__/
+url_report.json
+README.md
+.gitignore
