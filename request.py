@@ -1,6 +1,6 @@
 import requests
 import json
-
+import sys
 with open("urls.json") as f:
     urls = json.load(f)
 
@@ -31,7 +31,7 @@ with open("url_report.json", "w") as f:
     json.dump(url_code, f, indent=4)
 
 print(f"Total sites up {up_count}, Total sites down {down_count}")
-
+sys.exit(down_count)
 
 
 
