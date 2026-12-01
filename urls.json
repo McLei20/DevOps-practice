@@ -2,7 +2,5 @@
     "https://example.com",
     "https://google.com",
     "https://cloudflare.com",
-    "https://youtube.com",
-    "https://fake.invalid",
-    "https://example.com/nothing-here"
+    "https://youtube.com"
 ]
